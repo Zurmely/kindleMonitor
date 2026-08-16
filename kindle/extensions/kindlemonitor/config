@@ -1,0 +1,21 @@
+# Kindle Monitor — device-side panel size (portrait framebuffer).
+# Must match [kindle] panel_width / panel_height on the Mac (see README).
+# Kindle 11th gen 2022 default: 1072 x 1448. Paperwhite 5: 1236 x 1648.
+
+WIDTH=1072
+HEIGHT=1448
+
+# TCP port the viewer listens on (Mac pushes PNG frames here).
+PORT=9100
+
+# FBInk waveform for streaming frames: A2 (fast 1-bit), DU, GC16.
+WAVEFORM=A2
+
+# Full-flash GC16 every N frames to clear ghosting. 0 disables.
+FLASH_EVERY=20
+
+# Path to FBInk. Empty = auto-detect (libkh, KOReader, extension bin, /usr/bin).
+FBINK=
+
+# Device-side dither. 0 = Mac already dithered (recommended).
+DITHER=0

@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+config.toml
+mac/bin/
+mac/id_kindle
+mac/id_kindle.pub
+*.log
+.idea/
+.vscode/
+Kindle Display.app/
+test/

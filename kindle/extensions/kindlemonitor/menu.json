@@ -1,0 +1,64 @@
+{
+	"items": [
+		{
+			"name": "Kindle Monitor",
+			"priority": -50,
+			"items": [
+				{
+					"name": "Start extra display",
+					"priority": 10,
+					"action": "./bin/display.sh",
+					"params": "start",
+					"exitmenu": true,
+					"refresh": false
+				},
+				{
+					"name": "Stop / return to Home",
+					"priority": 20,
+					"action": "./bin/display.sh",
+					"params": "stop",
+					"exitmenu": false,
+					"refresh": false
+				},
+				{
+					"name": "Emergency restore Home",
+					"priority": 21,
+					"action": "./bin/emergency-home.sh",
+					"exitmenu": true,
+					"refresh": false
+				},
+				{
+					"name": "Brightness +",
+					"priority": 30,
+					"action": "./bin/brightness.sh",
+					"params": "up",
+					"exitmenu": false,
+					"refresh": false
+				},
+				{
+					"name": "Brightness -",
+					"priority": 31,
+					"action": "./bin/brightness.sh",
+					"params": "down",
+					"exitmenu": false,
+					"refresh": false
+				},
+				{
+					"name": "Status",
+					"priority": 40,
+					"action": "./bin/display.sh",
+					"params": "status",
+					"exitmenu": false,
+					"refresh": false
+				},
+				{
+					"name": "Show log",
+					"priority": 50,
+					"action": "./bin/show-log.sh",
+					"exitmenu": false,
+					"refresh": false
+				}
+			]
+		}
+	]
+}

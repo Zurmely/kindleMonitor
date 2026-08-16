@@ -1,0 +1,56 @@
+# Copy to config.toml in the repo root, or to ~/.config/kindlemonitor/config.toml
+#   cp config.example.toml config.toml
+
+[kindle]
+# Preset fills panel_width / panel_height / dpi. See: python3 mac/kindle_display.py models
+# kindle-11 (default) | kindle-12 | kindle-10 | pw4 | pw5 | pw12 | oasis-3 | scribe | colorsoft
+model = "kindle-11"
+
+host = "192.168.15.244"
+# Optional extra IPs to try (Wi-Fi). USB 192.168.15.244 is always probed too.
+extra_hosts = []
+user = "root"
+port = 22
+# Leave empty to use ssh-agent / default keys. usbnetlite password is typically "kindle".
+ssh_key = ""
+password = ""
+frame_port = 9100
+
+# Portrait framebuffer of the e-ink panel. Override if you skip `model`, or to
+# tweak a preset. The Mac virtual display and the PNG sent to the Kindle both
+# come from these numbers.
+panel_width = 1072
+panel_height = 1448
+# Panel ppi. macOS uses this with the resolution to size the extra display in
+# millimetres, so chrome/text scale like a real screen of that density.
+# Kindle 11th gen 2022 6″ 1072×1448 ≈ 300. Older 600×800 basics ≈ 167.
+dpi = 300
+# Optional. If you set this and omit dpi, dpi is computed from the diagonal.
+# diagonal_inches = 6.0
+
+[display]
+# landscape (default) or portrait
+orientation = "landscape"
+# native = sharp 1:1 Kindle pixels (~dpi ppi)
+# easy   = 75% easy-read: fewer virtual pixels on the same physical panel
+#          (lower ppi, larger macOS UI), then scaled up to the framebuffer.
+scale = "native"
+# Fraction of native pixels used in easy-read mode (default 0.75).
+# easy_scale = 0.75
+# Rotation applied in landscape so the image matches the portrait framebuffer.
+# 90 = Kindle rotated clockwise; 270 = counter-clockwise. Try the other if it looks sideways.
+landscape_rotate = 90
+
+[stream]
+fps = 1.2
+flash_every = 20
+# A2 = fast 1-bit (best with dither). DU = fast. GC16 = 16-gray, slower.
+waveform = "A2"
+dither = "floyd"   # floyd | atkinson | ordered | none
+full_waveform = "GC16"
+
+[brightness]
+# Front light on the 2022 basic Kindle: lipc flIntensity, typically 0-24.
+default = 12
+min = 0
+max = 24
